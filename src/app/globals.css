@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ═══════════════════════════════════════════════════════════
+   ARCHITITTI — Design System
+   Palette: Primary #1a1a1a | Neutral #f5f5f0 | Accent #8b7355
+   Typography: Playfair Display (display) + Inter (body)
+   Spacing: 8pt grid system
+   ═══════════════════════════════════════════════════════════ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1a1a1a;
+  --color-primary-light: #2d2d2d;
+  --color-neutral: #f5f5f0;
+  --color-neutral-dark: #e8e8e3;
+  --color-accent: #8b7355;
+  --color-accent-light: #a68b6b;
+  --color-accent-dark: #6b5840;
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-border: #e5e5e0;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fix per mobile viewport — evita il bounce su iOS */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Previene horizontal scroll accidentale su mobile */
+  overflow-x: hidden;
+}
+
+/* Minimum touch target size per WCAG */
+button, a, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Eccezione per link inline nel testo */
+p a, li a, span a {
+  min-height: unset;
+  min-width: unset;
+}
+
+/* Typography scale — 8pt grid */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Selection */
+::selection {
+  background-color: #8b7355;
+  color: #ffffff;
+}
+
+/* Scrollbar minimal */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b7355;
+  border-radius: 3px;
 }
